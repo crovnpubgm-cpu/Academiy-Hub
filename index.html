@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AcademyHub - O'quv markazini boshqarish</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>AcademyHub</h2>
+            <p class="login-subtitle">O'quv markazini boshqarish tizimi</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Login</label>
+                    <input type="text" id="loginUsername" placeholder="Loginingizni kiriting" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label><i class="fas fa-lock"></i> Parol</label>
+                    <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" autocomplete="off">
+                </div>
+                
+                <button type="button" id="loginBtn" class="login-btn">➡️ Kirish</button>
+            </form>
+            
+            <div id="loginError" class="login-error"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PANEL ==================== -->
+    <div id="adminPanel" style="display: none;">
+        <div class="app-container">
+            <div class="header">
+                <h1><i class="fas fa-user-shield"></i> AcademyHub - Admin Panel</h1>
+                <div class="user-info">
+                    <span id="adminName" class="user-name"><i class="fas fa-crown"></i> Admin</span>
+                    <button id="adminLogoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+                <button class="tab-btn" data-tab="courses">📘 Kurslar</button>
+                <button class="tab-btn" data-tab="students">👨‍🎓 O'quvchilar</button>
+                <button class="tab-btn" data-tab="teachers">👨‍🏫 O'qituvchilar</button>
+                <button class="tab-btn" data-tab="attendance">✅ Davomat</button>
+                <button class="tab-btn" data-tab="exams">📝 Ballar</button>
+                <button class="tab-btn" data-tab="payments">💰 To'lovlar</button>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-users"></i><h3>O'quvchilar</h3><div class="stat-number" id="totalStudents">0</div></div>
+                    <div class="stat-card"><i class="fas fa-chalkboard-user"></i><h3>O'qituvchilar</h3><div class="stat-number" id="totalTeachers">0</div></div>
+                    <div class="stat-card"><i class="fas fa-book"></i><h3>Kurslar</h3><div class="stat-number" id="totalCourses">0</div></div>
+                    <div class="stat-card"><i class="fas fa-money-bill"></i><h3>Oylik tushum</h3><div class="stat-number" id="totalRevenue">0 UZS</div></div>
+                    <div class="stat-card"><i class="fas fa-calendar-check"></i><h3>Bugungi davomat</h3><div class="stat-number" id="todayAttendance">0%</div></div>
+                </div>
+            </div>
+
+            <!-- Admin Courses -->
+            <div id="adminCourses" class="tab-content">
+                <div class="section-title">📖 Kurslar ro'yxati</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Nomi</th><th>Davomiylik</th><th>Narxi</th><th>O'qituvchi</th><th>Amallar</th></tr></thead>
+                        <tbody id="coursesList"></tbody>
+                    </table>
+                </div>
+                <div class="form-card">
+                    <h3>➕ Yangi kurs</h3>
+                    <div class="form-row">
+                        <input type="text" id="courseName" placeholder="Kurs nomi">
+                        <input type="number" id="courseDuration" placeholder="Oy">
+                        <input type="number" id="coursePrice" placeholder="Narxi (UZS)">
+                        <select id="courseTeacher"></select>
+                        <button id="addCourseBtn">Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Students -->
+            <div id="adminStudents" class="tab-content">
+                <div class="section-title">👨‍🎓 O'quvchilar</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Ismi</th><th>Login</th><th>Kurs</th><th>O'qituvchi</th><th>To'lov</th><th>Qarzi</th><th>Amallar</th></tr></thead>
+                        <tbody id="studentsList"></tbody>
+                    </table>
+                </div>
+                <div class="form-card">
+                    <h3>➕ Yangi o'quvchi</h3>
+                    <div class="form-row">
+                        <input type="text" id="studentName" placeholder="Ismi">
+                        <input type="text" id="studentLogin" placeholder="Login">
+                        <input type="password" id="studentPassword" placeholder="Parol">
+                        <select id="studentCourseSelect"></select>
+                        <button id="addStudentBtn">Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Teachers -->
+            <div id="adminTeachers" class="tab-content">
+                <div class="section-title">👨‍🏫 O'qituvchilar</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Ismi</th><th>Login</th><th>Kursi</th><th>Amallar</th></tr></thead>
+                        <tbody id="teachersList"></tbody>
+                    </table>
+                </div>
+                <div class="form-card">
+                    <h3>➕ Yangi o'qituvchi</h3>
+                    <div class="form-row">
+                        <input type="text" id="teacherName" placeholder="Ismi">
+                        <input type="text" id="teacherLogin" placeholder="Login">
+                        <input type="password" id="teacherPassword" placeholder="Parol">
+                        <select id="teacherCourseSelect"></select>
+                        <button id="addTeacherBtn">Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Attendance -->
+            <div id="adminAttendance" class="tab-content">
+                <div class="section-title">✅ Bugungi davomat</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>O'quvchi</th><th>Kurs</th><th>O'qituvchi</th><th>Davomat</th></tr></thead>
+                        <tbody id="attendanceList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Exams -->
+            <div id="adminExams" class="tab-content">
+                <div class="section-title">📝 Imtihon ballari</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>O'quvchi</th><th>Kurs</th><th>O'qituvchi</th><th>Ball (0-100)</th></tr></thead>
+                        <tbody id="examScoresList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Payments -->
+            <div id="adminPayments" class="tab-content">
+                <div class="section-title">💰 To'lovlar tarixi</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>O'quvchi</th><th>Kurs</th><th>Miqdor</th><th>Sana</th></tr></thead>
+                        <tbody id="paymentsList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TEACHER PANEL ==================== -->
+    <div id="teacherPanel" style="display: none;">
+        <div class="app-container">
+            <div class="header">
+                <h1><i class="fas fa-chalkboard-user"></i> AcademyHub - O'qituvchi Panel</h1>
+                <div class="user-info">
+                    <span id="teacherName" class="user-name"></span>
+                    <button id="teacherLogoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+                </div>
+            </div>
+
+            <div class="teacher-tabs">
+                <button class="teacher-tab active" data-tab="teacherDashboard">📊 Dashboard</button>
+                <button class="teacher-tab" data-tab="teacherAttendance">✅ Davomat</button>
+                <button class="teacher-tab" data-tab="teacherExams">📝 Ballar</button>
+                <button class="teacher-tab" data-tab="teacherStudents">👨‍🎓 Mening o'quvchilarim</button>
+            </div>
+
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="teacher-content active">
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-users"></i><h3>Mening o'quvchilarim</h3><div class="stat-number" id="myStudentsCount">0</div></div>
+                    <div class="stat-card"><i class="fas fa-calendar-check"></i><h3>Bugungi davomat</h3><div class="stat-number" id="myAttendance">0%</div></div>
+                    <div class="stat-card"><i class="fas fa-star"></i><h3>O'rtacha ball</h3><div class="stat-number" id="myAvgScore">0</div></div>
+                </div>
+            </div>
+
+            <!-- Teacher Attendance -->
+            <div id="teacherAttendance" class="teacher-content">
+                <div class="section-title">✅ Bugungi davomat</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>O'quvchi</th><th>Kurs</th><th>Davomat</th></tr></thead>
+                        <tbody id="teacherAttendanceList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teacher Exams -->
+            <div id="teacherExams" class="teacher-content">
+                <div class="section-title">📝 Imtihon ballari</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>O'quvchi</th><th>Kurs</th><th>Ball (0-100)</th></tr></thead>
+                        <tbody id="teacherScoresList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teacher Students -->
+            <div id="teacherStudents" class="teacher-content">
+                <div class="section-title">👨‍🎓 Mening o'quvchilarim</div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead><tr><th>Ismi</th><th>Login</th><th>To'langan</th><th>Qarzi</th></tr></thead>
+                        <tbody id="teacherStudentsList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STUDENT PANEL ==================== -->
+    <div id="studentPanel" style="display: none;">
+        <div class="app-container">
+            <div class="header">
+                <h1><i class="fas fa-user-graduate"></i> AcademyHub - Student Panel</h1>
+                <div class="user-info">
+                    <span id="studentName" class="user-name"></span>
+                    <button id="studentLogoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+                </div>
+            </div>
+
+            <div class="student-cards">
+                <div class="info-card">
+                    <i class="fas fa-user"></i>
+                    <h3>Shaxsiy ma'lumotlar</h3>
+                    <p><strong>Ism:</strong> <span id="stuName">-</span></p>
+                    <p><strong>Kurs:</strong> <span id="stuCourseName">-</span></p>
+                    <p><strong>O'qituvchi:</strong> <span id="stuTeacherName">-</span></p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>To'lov ma'lumotlari</h3>
+                    <p><strong>Oylik to'lov:</strong> <span id="stuMonthly">-</span> UZS</p>
+                    <p><strong>To'langan:</strong> <span id="stuPaid">-</span> UZS</p>
+                    <p><strong>Qarzdorlik:</strong> <span id="stuDebt">-</span> UZS</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Davomat va baho</h3>
+                    <p><strong>Bugungi davomat:</strong> <span id="stuAttendanceStatus">-</span></p>
+                    <p><strong>Imtihon balli:</strong> <span id="stuScore">-</span>/100</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
